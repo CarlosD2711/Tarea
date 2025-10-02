@@ -1,0 +1,461 @@
+<h1>🏥 API REST CADEP - Sistema de Gestión de Pacientes y Donaciones</h1>
+<p><strong>API REST completa para la gestión de pacientes, donaciones y operaciones de la Fundación CADEP</strong></p>
+<p><a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-18+-green.svg" alt="Node.js"></a>
+<a href="https://expressjs.com/"><img src="https://img.shields.io/badge/Express-4.18+-blue.svg" alt="Express"></a>
+<a href="https://mariadb.org/"><img src="https://img.shields.io/badge/MariaDB-10.5+-orange.svg" alt="MariaDB"></a>
+<a href="http://localhost:3000/docs"><img src="https://img.shields.io/badge/Swagger-Documentado-brightgreen.svg" alt="Swagger"></a></p>
+<h2>🚀 Características Principales</h2>
+<ul>
+<li>✅ <strong>API REST Completa</strong> - 35+ endpoints documentados</li>
+<li>✅ <strong>Sistema de Pacientes</strong> - Gestión completa con fotos y estadísticas</li>
+<li>✅ <strong>Sistema de Donaciones</strong> - Procesamiento end-to-end con múltiples métodos de pago</li>
+<li>✅ <strong>Gestión de Imágenes</strong> - Upload, visualización y eliminación de fotos</li>
+<li>✅ <strong>Documentación Swagger</strong> - Interfaz interactiva para pruebas</li>
+<li>✅ <strong>Búsquedas Avanzadas</strong> - Filtros múltiples y ordenamiento</li>
+<li>✅ <strong>Estadísticas en Tiempo Real</strong> - Dashboards y métricas</li>
+<li>✅ <strong>Seguridad Robusta</strong> - Rate limiting, CORS, validaciones</li>
+<li>✅ <strong>Base de Datos Relacional</strong> - MariaDB con relaciones optimizadas</li>
+</ul>
+<h2>🏃‍♂️ Inicio Rápido</h2>
+<h3><strong>Opción 1: Configuración Automática (Recomendada)</strong></h3>
+<pre><code class="language-bash">git clone [tu-repositorio]
+cd API-REST-CADEP-WEB
+npm install
+node setup.js  # Configurador interactivo
+npm start       # Iniciar servidor
+</code></pre>
+<h3><strong>Opción 2: Configuración Manual</strong></h3>
+<pre><code class="language-bash"># 1. Clonar e instalar dependencias
+git clone [tu-repositorio]
+cd API-REST-CADEP-WEB
+npm install
+
+# 2. Configurar base de datos
+mysql -u root -p -e &quot;CREATE DATABASE IF NOT EXISTS db_cadepweb;&quot;
+mysql -u root -p db_cadepweb &lt; DB-completa.sql
+
+# 3. Configurar variables de entorno
+cp .env.example .env
+# Editar .env con tus credenciales de base de datos
+
+# 4. Cargar datos de ejemplo (opcional)
+mysql -u root -p db_cadepweb &lt; example-data.sql
+
+# 5. Iniciar servidor
+npm start
+</code></pre>
+<h3><strong>🌐 URLs de Acceso</strong></h3>
+<p>Una vez iniciado el servidor:</p>
+<ul>
+<li><strong>API Principal</strong>: http://localhost:3000</li>
+<li><strong>Documentación Swagger</strong>: http://localhost:3000/docs</li>
+<li><strong>Health Check</strong>: http://localhost:3000/health</li>
+</ul>
+<h2>📚 Documentación Swagger</h2>
+<p><strong>¡Documentación interactiva completa!</strong> Explora y prueba todos los endpoints desde tu navegador.</p>
+<h3><strong>🔗 Acceso a la Documentación</strong></h3>
+<ul>
+<li><strong>URL</strong>: <code>http://localhost:3000/docs</code></li>
+<li><strong>Características</strong>:
+<ul>
+<li>📖 Documentación completa de 35+ endpoints</li>
+<li>🧪 Pruebas en tiempo real desde el navegador</li>
+<li>📋 Ejemplos de requests y responses</li>
+<li>🔍 Esquemas de datos detallados</li>
+<li>⚠️ Códigos de error y respuestas</li>
+</ul>
+</li>
+</ul>
+<h3><strong>📋 Secciones Disponibles</strong></h3>
+<ul>
+<li><strong>👶 Patients</strong> - Gestión completa de pacientes y fotos</li>
+<li><strong>💰 Donations</strong> - Sistema de donaciones y pagos</li>
+<li><strong>👥 Donors</strong> - Gestión de donadores</li>
+<li><strong>🏢 Branches</strong> - Sucursales y estadísticas</li>
+<li><strong>🏥 Areas</strong> - Áreas médicas de atención</li>
+<li><strong>📍 Locations</strong> - Departamentos y municipios</li>
+<li><strong>🔐 Auth</strong> - Autenticación y autorización</li>
+<li><strong>📸 Images</strong> - Gestión de imágenes de pacientes</li>
+</ul>
+<h2>🛠️ Scripts Disponibles</h2>
+<pre><code class="language-bash"># Desarrollo y producción
+npm start                    # Iniciar en modo producción
+npm run dev                  # Iniciar en modo desarrollo (auto-reload)
+
+# Configuración
+npm run setup               # Configurador automático interactivo
+npm run verify              # Verificar todo el sistema
+
+# Pruebas
+npm test                    # Probar todos los endpoints
+npm run test:donations      # Probar solo endpoints de donaciones
+npm run test:donations:full # Probar donación completa con procesamiento
+npm run test:health         # Probar solo el health check
+npm run test:patients       # Probar solo endpoints de pacientes
+
+# Ejemplos y datos
+npm run examples            # Ejecutar ejemplos de donaciones
+npm run db:example          # Insertar datos de ejemplo en BD
+</code></pre>
+<h2>📊 Endpoints Principales</h2>
+<h3><strong>Base URL</strong>: <code>http://localhost:3000</code></h3>
+<h3>🏠 <strong>Endpoints Generales</strong></h3>
+<ul>
+<li><code>GET /</code> - Información completa de la API</li>
+<li><code>GET /health</code> - Estado de salud del servidor</li>
+<li><code>GET /docs</code> - Documentación Swagger</li>
+</ul>
+<h3>👶 <strong>Pacientes</strong></h3>
+<pre><code class="language-bash">GET /api/patients                    # Lista de pacientes con paginación
+GET /api/patients/stats              # Estadísticas generales
+GET /api/patients/search             # Búsqueda avanzada con filtros
+GET /api/patients/:id                # Detalles de un paciente
+GET /api/patients/:id/similar        # Pacientes similares
+GET /api/patients/branch/:id         # Pacientes por sucursal
+PUT /api/patients/:id/photo          # Actualizar foto del paciente
+</code></pre>
+<p><strong>Filtros de búsqueda disponibles:</strong></p>
+<ul>
+<li><code>gender</code>, <code>minAge</code>, <code>maxAge</code>, <code>branchId</code>, <code>departmentId</code></li>
+<li><code>municipalityId</code>, <code>name</code>, <code>schooling</code>, <code>religion</code></li>
+<li><code>orderBy</code>, <code>order</code>, <code>limit</code>, <code>offset</code></li>
+</ul>
+<h3>💰 <strong>Donaciones</strong></h3>
+<pre><code class="language-bash">POST /api/donations                  # Procesar nueva donación
+POST /api/donations/validate         # Validar datos antes del procesamiento
+POST /api/donations/simulate         # Crear donación simulada
+GET /api/donations                   # Lista con filtros avanzados
+GET /api/donations/stats             # Estadísticas completas
+GET /api/donations/recent            # Donaciones más recientes
+GET /api/donations/:id               # Detalles de una donación
+GET /api/donations/patient/:id       # Donaciones de un paciente
+GET /api/donations/payment-methods   # Métodos de pago disponibles
+</code></pre>
+<p><strong>Filtros de donaciones:</strong></p>
+<ul>
+<li><code>donorType</code>, <code>paymentMethod</code>, <code>currency</code>, <code>patientId</code></li>
+<li><code>minAmount</code>, <code>maxAmount</code>, <code>dateFrom</code>, <code>dateTo</code></li>
+<li><code>generalOnly</code>, <code>patientOnly</code>, <code>orderBy</code>, <code>order</code></li>
+</ul>
+<h3>🏢 <strong>Sucursales</strong></h3>
+<pre><code class="language-bash">GET /api/branches                    # Lista de sucursales
+GET /api/branches/:id                # Detalles de una sucursal
+GET /api/branches/:id/stats          # Estadísticas por sucursal
+</code></pre>
+<h3>📍 <strong>Ubicaciones</strong></h3>
+<pre><code class="language-bash">GET /api/locations/departments       # Lista de departamentos
+GET /api/locations/municipalities    # Todos los municipios
+GET /api/locations/departments/:id/municipalities  # Municipios por departamento
+GET /api/locations/stats             # Estadísticas geográficas
+</code></pre>
+<h3>🏥 <strong>Áreas de Atención</strong></h3>
+<pre><code class="language-bash">GET /api/areas                       # Lista de áreas
+GET /api/areas/:id                   # Detalles de un área
+GET /api/areas/:id/patients          # Pacientes por área
+GET /api/areas/stats                 # Estadísticas por área
+</code></pre>
+<h3>📸 <strong>Gestión de Imágenes</strong></h3>
+<pre><code class="language-bash">POST /api/patients/:id/photo         # Subir foto de paciente
+GET /api/patients/:id/photo          # Obtener foto de paciente
+DELETE /api/patients/:id/photo       # Eliminar foto de paciente
+</code></pre>
+<h2>🧪 Ejemplos de Uso</h2>
+<h3><strong>Búsquedas Avanzadas de Pacientes</strong></h3>
+<pre><code class="language-bash"># Buscar niñas de 6-8 años
+curl &quot;http://localhost:3000/api/patients/search?gender=Female&amp;minAge=6&amp;maxAge=8&quot;
+
+# Buscar por nombre y ordenar por edad
+curl &quot;http://localhost:3000/api/patients/search?name=María&amp;orderBy=age&amp;order=asc&quot;
+
+# Pacientes de una sucursal específica
+curl &quot;http://localhost:3000/api/patients/branch/1&quot;
+</code></pre>
+<h3><strong>Procesamiento de Donaciones</strong></h3>
+<pre><code class="language-bash"># Validar datos de donación
+curl -X POST http://localhost:3000/api/donations/validate \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;donorData&quot;: {
+      &quot;email&quot;: &quot;donador@example.com&quot;,
+      &quot;firstName&quot;: &quot;Juan&quot;,
+      &quot;lastName&quot;: &quot;Pérez&quot;,
+      &quot;country&quot;: &quot;Guatemala&quot;
+    },
+    &quot;amount&quot;: 100,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;paymentMethod&quot;: &quot;Credit Card&quot;
+  }'
+
+# Procesar donación completa
+curl -X POST http://localhost:3000/api/donations \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{
+    &quot;donorData&quot;: {
+      &quot;email&quot;: &quot;donador@example.com&quot;,
+      &quot;firstName&quot;: &quot;María&quot;,
+      &quot;lastName&quot;: &quot;García&quot;,
+      &quot;country&quot;: &quot;Guatemala&quot;,
+      &quot;phone&quot;: &quot;2234-5678&quot;
+    },
+    &quot;amount&quot;: 150,
+    &quot;currency&quot;: &quot;USD&quot;,
+    &quot;paymentMethod&quot;: &quot;Credit Card&quot;,
+    &quot;patientId&quot;: 1,
+    &quot;paymentData&quot;: {
+      &quot;cardNumber&quot;: &quot;4111111111111111&quot;,
+      &quot;expiryDate&quot;: &quot;12/25&quot;,
+      &quot;cvv&quot;: &quot;123&quot;
+    }
+  }'
+</code></pre>
+<h3><strong>Filtros de Donaciones</strong></h3>
+<pre><code class="language-bash"># Donaciones por método de pago
+curl &quot;http://localhost:3000/api/donations?paymentMethod=Credit Card&quot;
+
+# Donaciones en rango de fechas
+curl &quot;http://localhost:3000/api/donations?dateFrom=2024-01-01&amp;dateTo=2024-12-31&quot;
+
+# Solo donaciones generales (no a pacientes específicos)
+curl &quot;http://localhost:3000/api/donations?generalOnly=true&quot;
+</code></pre>
+<h2>📁 Estructura del Proyecto</h2>
+<pre><code>API-REST-CADEP-WEB/
+├── src/
+│   ├── app.js                       # Aplicación principal
+│   ├── config/
+│   │   ├── database.js              # Configuración MariaDB
+│   │   ├── config.js                # Configuración general
+│   │   └── swagger.js               # Configuración Swagger
+│   ├── controllers/
+│   │   ├── patientController.js     # Lógica de pacientes
+│   │   ├── donationController.js    # Lógica de donaciones
+│   │   ├── branchController.js      # Lógica de sucursales
+│   │   ├── areaController.js        # Lógica de áreas
+│   │   ├── locationController.js    # Lógica de ubicaciones
+│   │   └── patientImageController.js # Lógica de imágenes
+│   ├── models/
+│   │   ├── Patient.js               # Modelo de pacientes
+│   │   ├── Donation.js              # Modelo de donaciones
+│   │   ├── Donor.js                 # Modelo de donadores
+│   │   ├── Branch.js                # Modelo de sucursales
+│   │   ├── Area.js                  # Modelo de áreas
+│   │   └── Location.js              # Modelo de ubicaciones
+│   ├── routes/
+│   │   ├── patients.js              # Rutas de pacientes
+│   │   ├── donations.js             # Rutas de donaciones
+│   │   ├── branches.js              # Rutas de sucursales
+│   │   ├── areas.js                 # Rutas de áreas
+│   │   ├── locations.js             # Rutas de ubicaciones
+│   │   └── patientPhotos.js         # Rutas de fotos
+│   ├── middleware/
+│   │   ├── validation.js            # Validaciones
+│   │   ├── errorHandler.js          # Manejo de errores
+│   │   ├── auth.js                  # Autenticación
+│   │   └── photoHandler.js          # Manejo de fotos
+│   └── utils/
+│       ├── helpers.js               # Utilidades generales
+│       ├── paymentProcessor.js      # Procesamiento de pagos
+│       └── notificationService.js   # Sistema de notificaciones
+├── public/uploads/patients/         # Almacenamiento de fotos
+├── .env                             # Variables de entorno
+├── .env.example                     # Ejemplo de configuración
+├── package.json                     # Dependencias y scripts
+├── DB-completa.sql                  # Estructura de base de datos
+├── example-data.sql                 # Datos de ejemplo
+├── setup.js                         # Configurador automático
+├── test-api.js                      # Suite de pruebas
+├── verify-system.js                 # Verificador del sistema
+└── README.md                        # Esta documentación
+</code></pre>
+<h2>🔧 Tecnologías Utilizadas</h2>
+<h3><strong>Backend</strong></h3>
+<ul>
+<li><strong>Node.js</strong> (18+) - Runtime de JavaScript</li>
+<li><strong>Express.js</strong> (4.18+) - Framework web</li>
+<li><strong>MariaDB/MySQL</strong> - Base de datos relacional</li>
+</ul>
+<h3><strong>Dependencias Principales</strong></h3>
+<ul>
+<li><strong>mysql2</strong> - Driver de base de datos optimizado</li>
+<li><strong>swagger-jsdoc</strong> &amp; <strong>swagger-ui-express</strong> - Documentación API</li>
+<li><strong>multer</strong> - Manejo de archivos y fotos</li>
+<li><strong>cors</strong> - Manejo de CORS</li>
+<li><strong>helmet</strong> - Seguridad HTTP</li>
+<li><strong>express-rate-limit</strong> - Limitación de requests</li>
+<li><strong>bcryptjs</strong> - Encriptación de contraseñas</li>
+<li><strong>jsonwebtoken</strong> - Autenticación JWT</li>
+<li><strong>dotenv</strong> - Variables de entorno</li>
+</ul>
+<h3><strong>Herramientas de Desarrollo</strong></h3>
+<ul>
+<li><strong>nodemon</strong> - Auto-reload en desarrollo</li>
+<li><strong>axios</strong> - Cliente HTTP para pruebas</li>
+</ul>
+<h2>⚙️ Configuración</h2>
+<h3><strong>Variables de Entorno (.env)</strong></h3>
+<pre><code class="language-env"># Base de datos
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=tu_password
+DB_NAME=db_cadepweb
+DB_PORT=3306
+
+# Servidor
+PORT=3000
+NODE_ENV=development
+
+# JWT (opcional)
+JWT_SECRET=tu_jwt_secret
+
+# Configuración de archivos
+UPLOAD_PATH=./public/uploads
+MAX_FILE_SIZE=5242880
+</code></pre>
+<h3><strong>Configuración de Base de Datos</strong></h3>
+<pre><code class="language-sql">-- Crear base de datos
+CREATE DATABASE IF NOT EXISTS db_cadepweb;
+
+-- Importar estructura
+mysql -u root -p db_cadepweb &lt; DB-completa.sql
+
+-- Cargar datos de ejemplo (opcional)
+mysql -u root -p db_cadepweb &lt; example-data.sql
+</code></pre>
+<h2>🧪 Pruebas y Verificación</h2>
+<h3><strong>Verificación Rápida</strong></h3>
+<pre><code class="language-bash"># 1. Verificar que el servidor esté corriendo
+curl http://localhost:3000/health
+
+# 2. Probar endpoints principales
+npm test
+
+# 3. Verificar Swagger
+curl http://localhost:3000/docs
+</code></pre>
+<h3><strong>Pruebas Específicas</strong></h3>
+<pre><code class="language-bash"># Probar solo pacientes
+npm run test:patients
+
+# Probar solo donaciones
+npm run test:donations
+
+# Probar donación completa
+npm run test:donations:full
+
+# Verificar todo el sistema
+npm run verify
+</code></pre>
+<h2>⚠️ Solución de Problemas</h2>
+<h3><strong>Problemas Comunes</strong></h3>
+<h4><strong>1. Error de conexión a base de datos</strong></h4>
+<pre><code class="language-bash"># Verificar que MariaDB esté ejecutándose
+mysql -u root -p -e &quot;SELECT 1;&quot;
+
+# Verificar credenciales en .env
+cat .env | grep DB_
+
+# Recrear base de datos
+mysql -u root -p -e &quot;DROP DATABASE IF EXISTS db_cadepweb; CREATE DATABASE db_cadepweb;&quot;
+mysql -u root -p db_cadepweb &lt; DB-completa.sql
+</code></pre>
+<h4><strong>2. Puerto 3000 ocupado</strong></h4>
+<pre><code class="language-bash"># En Windows
+netstat -ano | findstr :3000
+taskkill /PID [PID_NUMBER] /F
+
+# Cambiar puerto en .env
+echo &quot;PORT=3001&quot; &gt;&gt; .env
+</code></pre>
+<h4><strong>3. Módulos no encontrados</strong></h4>
+<pre><code class="language-bash"># Reinstalar dependencias
+rm -rf node_modules package-lock.json
+npm install
+</code></pre>
+<h4><strong>4. Problemas con fotos</strong></h4>
+<pre><code class="language-bash"># Verificar directorio de uploads
+mkdir -p public/uploads/patients
+
+# Verificar permisos (Linux/Mac)
+chmod 755 public/uploads/patients
+</code></pre>
+<h3><strong>Logs y Debugging</strong></h3>
+<pre><code class="language-bash"># Ver logs en tiempo real
+npm run dev
+
+# Verificar estado del sistema
+npm run verify
+
+# Probar conexión específica
+node -e &quot;require('./src/config/database').pool.execute('SELECT 1', (err, results) =&gt; console.log(err || 'DB OK'))&quot;
+</code></pre>
+<h2>📈 Características Avanzadas</h2>
+<h3><strong>Sistema de Relaciones</strong></h3>
+<ul>
+<li><strong>Pacientes ↔ Áreas</strong> - Relación many-to-many a través de <code>patientareas</code></li>
+<li><strong>Pacientes → Sucursales</strong> - Cada paciente pertenece a una sucursal</li>
+<li><strong>Sucursales → Ubicaciones</strong> - Departamentos y municipios</li>
+<li><strong>Donaciones → Pacientes</strong> - Donaciones específicas o generales</li>
+</ul>
+<h3><strong>Búsquedas y Filtros</strong></h3>
+<ul>
+<li><strong>Filtros múltiples</strong> - Combinar edad, género, ubicación, etc.</li>
+<li><strong>Ordenamiento</strong> - Por cualquier campo disponible</li>
+<li><strong>Paginación</strong> - Control de <code>limit</code> y <code>offset</code></li>
+<li><strong>Búsqueda de texto</strong> - En nombres y descripciones</li>
+</ul>
+<h3><strong>Estadísticas en Tiempo Real</strong></h3>
+<ul>
+<li><strong>Por paciente</strong> - Total de donaciones recibidas</li>
+<li><strong>Por sucursal</strong> - Cantidad de pacientes y estadísticas</li>
+<li><strong>Por área</strong> - Distribución de pacientes</li>
+<li><strong>Por ubicación</strong> - Estadísticas geográficas</li>
+<li><strong>De donaciones</strong> - Totales, promedios, métodos de pago</li>
+</ul>
+<h3><strong>Gestión de Imágenes</strong></h3>
+<ul>
+<li><strong>Upload seguro</strong> - Validación de tipos y tamaños</li>
+<li><strong>Almacenamiento local</strong> - En directorio <code>public/uploads</code></li>
+<li><strong>Múltiples formatos</strong> - JPG, PNG, GIF</li>
+<li><strong>Redimensionamiento</strong> - Automático para optimización</li>
+</ul>
+<h2>🚀 Próximos Pasos</h2>
+<h3><strong>Funcionalidades Planificadas</strong></h3>
+<ul>
+<li>[ ] <strong>Sistema de Autenticación</strong> - Login y roles de usuario</li>
+<li>[ ] <strong>Dashboard Administrativo</strong> - Panel de control web</li>
+<li>[ ] <strong>Sistema de Apadrinamientos</strong> - Gestión completa de sponsors</li>
+<li>[ ] <strong>Notificaciones Email</strong> - Confirmaciones automáticas</li>
+<li>[ ] <strong>Reportes PDF</strong> - Generación de reportes</li>
+<li>[ ] <strong>API de Pagos Real</strong> - Integración con pasarelas de pago</li>
+</ul>
+<h3><strong>Optimizaciones Técnicas</strong></h3>
+<ul>
+<li>[ ] <strong>Cache Redis</strong> - Para consultas frecuentes</li>
+<li>[ ] <strong>Compresión de Imágenes</strong> - Optimización automática</li>
+<li>[ ] <strong>Logs Estructurados</strong> - Sistema de logging avanzado</li>
+<li>[ ] <strong>Tests Unitarios</strong> - Cobertura completa de pruebas</li>
+<li>[ ] <strong>Docker</strong> - Containerización para deploy</li>
+<li>[ ] <strong>CI/CD</strong> - Pipeline de integración continua</li>
+</ul>
+<h2>📞 Soporte y Contacto</h2>
+<h3><strong>Recursos de Ayuda</strong></h3>
+<ul>
+<li><strong>Documentación Swagger</strong>: http://localhost:3000/docs</li>
+<li><strong>Health Check</strong>: http://localhost:3000/health</li>
+<li><strong>Repositorio</strong>: [URL del repositorio]</li>
+</ul>
+<h3><strong>Comandos de Emergencia</strong></h3>
+<pre><code class="language-bash"># Reiniciar todo desde cero
+npm run setup
+
+# Verificar sistema completo
+npm run verify
+
+# Recargar datos de ejemplo
+npm run db:example
+</code></pre>
+<hr>
+<p><strong>Desarrollado para la Fundación CADEP</strong> 🏥
+<em>Sistema de gestión de pacientes y donaciones</em></p>
+<p><a href="http://localhost:3000/health"><img src="https://img.shields.io/badge/API-Funcionando-brightgreen.svg" alt="API Status"></a>
+<a href="http://localhost:3000/docs"><img src="https://img.shields.io/badge/Docs-Swagger-blue.svg" alt="Documentación"></a></p>
